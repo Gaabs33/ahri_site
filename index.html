@@ -9,8 +9,20 @@
 @media(max-width:700px){header{padding:0 23px;height:70px}.menu{display:block}nav{display:none;position:absolute;top:70px;left:0;right:0;padding:25px;background:#160b17;flex-direction:column;gap:22px}nav.open{display:flex}.hero{min-height:710px;height:92svh}.hero-art{background-position:50% center}.hero-shade{background:linear-gradient(0deg,#0b080d 0%,#0b080d99 57%,#0b080d2a 100%)}.hero-inner{padding:0 23px 115px}.hero h1{font-size:clamp(77px,15vw,120px)}.hero p{font-size:14px}.section{padding:75px 22px}.section-bar{margin-bottom:40px;font-size:9px}.about-layout,.spotlight,.legacy-grid{grid-template-columns:1fr}.numbers{grid-template-columns:repeat(2,1fr);margin-top:35px}.numbers b{font-size:55px}.numbers div{padding:20px}.members-grid{gap:10px}.member{min-height:410px}.member-photo{background-size:auto 110%}.member-info{bottom:15px;left:13px}.member h3{font-size:48px}.member p{font-size:10px}.spotlight-art{min-height:270px}.spotlight-text{padding:35px}.spotlight h3{font-size:92px}.track{grid-template-columns:20px 70px 1fr 20px;gap:10px;padding:15px 0}.track img{width:70px}.track h3{font-size:25px}.legacy-card{height:290px}.closing{padding:95px 20px}footer{display:block}footer p{margin-top:25px}.curtain-logo{font-size:85px}}
 @media(max-width:400px){.hero h1{font-size:69px}.member{min-height:340px}.member h3{font-size:39px}.member-photo{background-size:auto 100%}.track h3{font-size:22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}#curtain{display:none!important}}
+
+/* Unified atmospheric background; all sections share the same canvas. */
+body{background:#0b080e;isolation:isolate}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+radial-gradient(ellipse 85% 76% at var(--glow-x,77%) var(--glow-y,39%),rgba(var(--glow,64,20,37),.64),transparent 78%),
+radial-gradient(ellipse 74% 78% at 9% 84%,rgba(var(--glow-alt,42,19,54),.36),transparent 81%),
+linear-gradient(135deg,#09070c,#140b16 55%,#0b080e);will-change:background}
+main,footer,.section,.about,.members,.music,.legacy,.closing{background:transparent!important}
+.section{position:relative}
+footer{border-top:1px solid #ffffff20}
+.hero{background:transparent}
+.hero-shade{background:linear-gradient(90deg,#0b080dec 0%,#0b080db8 34%,#0b080d12 78%),linear-gradient(0deg,#0b080e 0%,transparent 65%)}
+@media(prefers-reduced-motion:reduce){body::before{background:radial-gradient(ellipse at 75% 40%,#321620,transparent 70%),#0b080e}}
 </style></head><body>
-<div id="curtain" aria-hidden="true"><div class="curtain-half curtain-left"></div><div class="curtain-half curtain-right"></div><div class="curtain-logo">K<b>/</b>DA<span>FIRESTARTER</span></div></div>
 <header><a class="logo" href="#top">K<b>/</b>DA<small>FIRESTARTER</small></a><nav id="nav"><a href="#era">A ERA</a><a href="#integrantes">INTEGRANTES</a><a href="#musicas">MÚSICAS</a><a href="#legacy">THE LEGACY</a></nav><button class="menu" id="menu" aria-label="Abrir navegação" aria-expanded="false">☰</button></header>
 <main id="top"><section class="hero"><div class="hero-art" role="img" aria-label="Arte oficial das skins K/DA FIRESTARTER"></div><div class="hero-shade"></div><div class="hero-inner"><div class="eyebrow">THE NEW ERA • K/DA • 2026</div><h1>FIRE<span>STARTER</span></h1><p>A era incendiária de Ahri, Akali, Evelynn e Kai’Sa. Uma nova identidade para o grupo que transformou o universo de League of Legends.</p><div class="hero-buttons"><a href="https://www.youtube.com/watch?v=Mmw-PpWhKFg" target="_blank" rel="noopener noreferrer" class="btn">▶ ASSISTIR AO MV</a><a href="#integrantes" class="btn secondary">CONHECER AS INTEGRANTES ↗</a></div></div></section>
 <div class="ticker" aria-hidden="true"><div>✳ K/DA FIRESTARTER ✳ THE GIRLS ARE BACK ✳ K/DA FIRESTARTER ✳ THE GIRLS ARE BACK ✳ K/DA FIRESTARTER ✳ THE GIRLS ARE BACK ✳ K/DA FIRESTARTER ✳ THE GIRLS ARE BACK ✳ </div></div>
@@ -34,4 +46,15 @@
 <a class="legacy-card" href="https://www.youtube.com/watch?v=3VTkBuxU4yk" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/3VTkBuxU4yk/maxresdefault.jpg" loading="lazy" alt="K/DA MORE"><div class="legacy-caption"><small>2020 / ALL OUT</small><h3>MORE</h3><span class="eyebrow">VER MV ↗</span></div></a>
 </div></section><section class="closing"><span class="eyebrow">K/DA IS BACK</span><h2>START<br><em>A FIRE.</em></h2><a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=Mmw-PpWhKFg">▶ PLAY FIRESTARTER</a></section></main>
 <footer><a href="#top" class="logo">K<b>/</b>DA<small>FIRESTARTER</small></a><p>Projeto de fã independente, sem afiliação com a Riot Games. Imagens oficiais da Riot Games, divulgadas publicamente e utilizadas como referência visual; miniaturas do YouTube.</p></footer>
-<script>const menu=document.querySelector('#menu'),nav=document.querySelector('#nav');menu.addEventListener('click',()=>{let on=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(on))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));document.querySelector('#curtain')?.addEventListener('animationend',function(e){if(e.animationName==='curtainGone')this.remove()});</script></body></html>
+<script>const menu=document.querySelector('#menu'),nav=document.querySelector('#nav');menu.addEventListener('click',()=>{let on=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(on))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));;(()=>{
+const stops=[
+{at:0,c:[64,20,37],d:[42,19,54],x:77,y:39},
+{at:.25,c:[76,26,56],d:[44,22,60],x:80,y:45},
+{at:.5,c:[93,28,46],d:[52,19,56],x:69,y:37},
+{at:.75,c:[102,31,35],d:[63,22,43],x:85,y:48},
+{at:1,c:[72,26,54],d:[48,20,62],x:54,y:56}];
+let pending=false;const mix=(a,b,t)=>Math.round(a+(b-a)*t);
+function draw(){pending=false;const max=Math.max(1,document.documentElement.scrollHeight-innerHeight),p=Math.max(0,Math.min(1,scrollY/max));let i=0;while(i<stops.length-2&&p>stops[i+1].at)i++;const a=stops[i],b=stops[i+1],t=Math.max(0,Math.min(1,(p-a.at)/(b.at-a.at))),s=document.documentElement.style;
+s.setProperty('--glow',a.c.map((v,j)=>mix(v,b.c[j],t)).join(','));s.setProperty('--glow-alt',a.d.map((v,j)=>mix(v,b.d[j],t)).join(','));s.setProperty('--glow-x',mix(a.x,b.x,t)+'%');s.setProperty('--glow-y',mix(a.y,b.y,t)+'%')}
+addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(draw)}},{passive:true});addEventListener('resize',draw,{passive:true});draw()
+})();</script></body></html>
